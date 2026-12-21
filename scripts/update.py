@@ -7,6 +7,7 @@
 
 import base64
 import hashlib
+import json
 import os
 import re
 import sys
@@ -32,8 +33,8 @@ def sha256_sri_of_url(url: str) -> str:
     return "sha256-" + base64.b64encode(digest.digest()).decode()
 
 
-def hex_to_sri(hex_digest: str) -> str:
-    return "sha256-" + base64.b64encode(bytes.fromhex(hex_digest)).decode()
+def hex_to_sri(hex_digest: str, algo: str = "sha256") -> str:
+    return f"{algo}-" + base64.b64encode(bytes.fromhex(hex_digest)).decode()
 
 
 def vkey(version: str) -> tuple[int, ...]:
@@ -72,6 +73,40 @@ def update_claude_desktop() -> str | None:
     return f"claude-desktop {current} -> {latest}"
 
 
+def update_antigravity_cli() -> str | None:
+    path = ROOT / "pkgs/antigravity-cli/default.nix"
+    text = path.read_text()
+    current = re.search(r'version = "([0-9.]+)";', text).group(1)
+
+    base = "https://storage.googleapis.com/antigravity-public/antigravity-cli"
+    latest = get(f"{base}/latest").decode().strip()
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", latest) or vkey(latest) <= vkey(current):
+        return None
+
+    # manifest 里是十六进制 sha512；nixpkgs 平台的 system 名到 manifest 的 key。
+    manifest = json.loads(get(f"{base}/{latest}/manifest.json"))
+    platforms = {
+        "aarch64-darwin": "darwin-arm",
+        "x86_64-darwin": "darwin-x64",
+        "x86_64-linux": "linux-x64",
+        "aarch64-linux": "linux-arm",
+    }
+    text = replace_once(text, f'version = "{current}";', f'version = "{latest}";')
+    for system, key in platforms.items():
+        entry = manifest["platforms"][key]
+        old = re.search(rf'"{system}" = \{{\n\s+url = "[^"]+";\n\s+hash = "sha512-[^"]+";', text)
+        if not old:
+            raise RuntimeError(f"在包文件里找不到 {system} 的源")
+        new = (
+            f'"{system}" = {{\n'
+            f'      url = "{entry["url"]}";\n'
+            f'      hash = "{hex_to_sri(entry["sha512"], "sha512")}";'
+        )
+        text = replace_once(text, old.group(0), new)
+    path.write_text(text)
+    return f"antigravity-cli {current} -> {latest}"
+
+
 def update_snell_server() -> str | None:
     path = ROOT / "pkgs/snell-server/default.nix"
     text = path.read_text()
@@ -105,6 +140,7 @@ def update_snell_server() -> str | None:
 
 def main() -> int:
     updaters = {
+        "antigravity-cli": update_antigravity_cli,
         "claude-desktop": update_claude_desktop,
         "snell-server": update_snell_server,
     }

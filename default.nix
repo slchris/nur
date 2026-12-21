@@ -15,6 +15,7 @@ in
   nixosModules = import ./nixos-modules;
   overlays = import ./overlays;
 
+  antigravity-cli = pkgs.callPackage ./pkgs/antigravity-cli { };
   claude-desktop = pkgs.callPackage ./pkgs/claude-desktop { };
   dae = pkgs.callPackage ./pkgs/dae { };
   deepseek-harness = pkgs.callPackage ./pkgs/deepseek-harness { };
