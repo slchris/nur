@@ -20,6 +20,7 @@ in
   dae = pkgs.callPackage ./pkgs/dae { };
   deepseek-harness = pkgs.callPackage ./pkgs/deepseek-harness { };
   everystate = pkgs.callPackage ./pkgs/everystate { };
+  google-colab-cli = pkgs.callPackage ./pkgs/google-colab-cli { };
   kixdns = pkgs.callPackage ./pkgs/kixdns { };
   kixparadigm = pkgs.callPackage ./pkgs/kixparadigm { };
   macbook81-firmware = pkgs.callPackage ./pkgs/macbook81/firmware.nix { };

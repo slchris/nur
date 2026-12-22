@@ -5,6 +5,7 @@
 - `antigravity-cli`：Google Antigravity CLI（`agy`）的官方预编译二进制，macOS / Linux 四个平台。unfree；wrapper 设了 `AGY_CLI_DISABLE_AUTO_UPDATE=1`，Nix store 里不能自更新。
 - `claude-desktop`：Anthropic 官方 Claude 桌面程序，由官方 deb 重新打包。Cowork 按 Debian 路径查找 QEMU 固件，在 NixOS 上用不了。
 - `everystate`：[mattzcarey/everystate](https://github.com/mattzcarey/everystate) TLA+ 模型检查器（兼容 TLC，无需 Java），从源码构建并开启 `sqlite` 状态存储特性（`-store sqlite:FILE`）。
+- `google-colab-cli`：Google 官方 [googlecolab/google-colab-cli](https://github.com/googlecolab/google-colab-cli)（命令名 `colab`），远程分配 Colab GPU/TPU 会话、传输文件与执行训练脚本；内联打包了 `jupyter-mimetypes` 与 Google 官方 `jupyter-kernel-client` 分支。
 - `snell-server`：Surge 的 snell 服务端，默认 5.0.1，也有 4.1.1。unfree，只支持 x86_64-linux。
 - `stalwart_0_16` / `stalwart-cli_1`：Stalwart 0.16.23 与配套 CLI 1.0.12 的官方 x86_64 Linux musl 静态发布包，固定 SHA-256；邮箱 NixOS 配置直接使用这些包，避免 nixpkgs 0.15 服务模块的旧配置格式。
 - `sops_3_13`：SOPS 3.13.3 官方 x86_64 Linux 静态发布包，固定 SHA-256；邮件 VM 用它在运行时解密密文。
@@ -126,6 +127,7 @@ nix build .#checks.x86_64-linux.snell-module -L
 
 - `antigravity-cli`：`storage.googleapis.com` 上 `antigravity-cli/latest` 与对应 `manifest.json`
 - `claude-desktop`：Anthropic apt 仓库的软件包索引
+- `google-colab-cli`：PyPI 上 `google-colab-cli` 的最新正式版 sdist
 - `snell-server`：Surge 知识库的 snell 发布说明，只收正式版
 
 有新版本时改写包文件，`nix flake check` 通过后直接提交到 main。snell 的默认版本只在同一主版本内升级，新主版本只加入哈希表。本机也可以执行 `python3 scripts/update.py [包名…]`。

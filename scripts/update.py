@@ -107,6 +107,39 @@ def update_antigravity_cli() -> str | None:
     return f"antigravity-cli {current} -> {latest}"
 
 
+def update_google_colab_cli() -> str | None:
+    path = ROOT / "pkgs/google-colab-cli/default.nix"
+    text = path.read_text()
+    current = re.search(r'\n  version = "([0-9.]+)";', text).group(1)
+
+    meta = json.loads(get("https://pypi.org/pypi/google-colab-cli/json"))
+    entries = {}
+    for ver, files in meta["releases"].items():
+        if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", ver):
+            continue
+        for f in files:
+            if f.get("packagetype") == "sdist" and not f.get("yanked", False):
+                entries[ver] = f["digests"]["sha256"]
+                break
+    if not entries:
+        raise RuntimeError("PyPI 上未找到 google-colab-cli 的正式版 sdist")
+    latest = max(entries, key=vkey)
+    if vkey(latest) <= vkey(current):
+        return None
+
+    old_src = re.search(
+        r'pname = "google_colab_cli";\n\s+inherit version;\n\s+hash = "(sha256-[^"]+)";',
+        text,
+    )
+    if not old_src:
+        raise RuntimeError("在包文件里找不到 google_colab_cli 的 src hash")
+    new_src = old_src.group(0).replace(old_src.group(1), hex_to_sri(entries[latest]))
+    text = replace_once(text, f'\n  version = "{current}";', f'\n  version = "{latest}";')
+    text = replace_once(text, old_src.group(0), new_src)
+    path.write_text(text)
+    return f"google-colab-cli {current} -> {latest}"
+
+
 def update_snell_server() -> str | None:
     path = ROOT / "pkgs/snell-server/default.nix"
     text = path.read_text()
@@ -142,6 +175,7 @@ def main() -> int:
     updaters = {
         "antigravity-cli": update_antigravity_cli,
         "claude-desktop": update_claude_desktop,
+        "google-colab-cli": update_google_colab_cli,
         "snell-server": update_snell_server,
     }
     only = set(sys.argv[1:])
