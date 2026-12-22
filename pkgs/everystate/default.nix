@@ -5,6 +5,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  sqlite,
 }:
 
 let
@@ -23,7 +24,8 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-96M0WitsEE06x9Keoqi097T51vbwcDRP3SEddvdtSHs=";
 
-  # 开启可选的 SQLite 状态存储（rusqlite 自带 bundled SQLite，无需额外系统库）。
+  # 开启可选的 SQLite 状态存储（上游 sqlite 特性直接链接系统 libsqlite3）。
+  buildInputs = [ sqlite ];
   buildFeatures = [ "sqlite" ];
 
   meta = {
