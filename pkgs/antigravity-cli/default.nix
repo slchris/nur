@@ -17,23 +17,23 @@
 }:
 
 let
-  version = "1.6.2";
+  version = "1.6.3";
   sources = {
     "aarch64-darwin" = {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5778170989903872/darwin-arm/cli_mac_arm64.tar.gz";
-      hash = "sha512-3tjehf9VRHfjjR2HhsRjed/oFMXq6XgaVM77Su5YleN+NfLLuHv5heYq/WyI9bYmGeUf9MkYBTFo74LWmQzy/w==";
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.3-6436761342181376/darwin-arm/cli_mac_arm64.tar.gz";
+      hash = "sha512-cVopnhe2iuYjHjP1dZzJbY+WKUvuFLJ3TWJVnkKpfmXLlmO/iut59Qqq3wJ3/BoBOnUKGA+PvkLmB7zyL2XnjQ==";
     };
     "aarch64-linux" = {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5778170989903872/linux-arm/cli_linux_arm64.tar.gz";
-      hash = "sha512-ZZ8ozIGIcxOgfbgv3jftWK31iXY1dUptSDtkbNpBxGVx6mw4fB0zTf2f+VTn4pFWDOAzdVPis5eGlyw6tGoc5A==";
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.3-6436761342181376/linux-arm/cli_linux_arm64.tar.gz";
+      hash = "sha512-Lfq6si0IH5TZtqv93SoG3Cr6y9ZPwTiJ0Sj2RMHNwXQttRA1HDiSWhLR9dosfJurXOiPk432JRfYIF5OJbdBpg==";
     };
     "x86_64-darwin" = {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5778170989903872/darwin-x64/cli_mac_x64.tar.gz";
-      hash = "sha512-UE68V1U/RCXEKUv/4IcB/vRuhBxV6BBCEO1Pr5h/46yme/6/wzReK+X8pMevRJMoTB5PTmLBVd8Q0Mv2ziDBNg==";
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.3-6436761342181376/darwin-x64/cli_mac_x64.tar.gz";
+      hash = "sha512-3fORqIbgIe/82+7p6rruRlDHbGIRpCx7ADFZagT+NnCbNLimJpdOK0yDKFG2+SuNarRIen7uuJa91b9fR43UsQ==";
     };
     "x86_64-linux" = {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5778170989903872/linux-x64/cli_linux_x64.tar.gz";
-      hash = "sha512-Yzxo1ZkePdD/1buTilJTl5nIXHCKsW9jq3TY2mWY8ZBAJL79SSpW6Ixe/0LfNt8b22otgLSI5qKgfW6htpkGYw==";
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.3-6436761342181376/linux-x64/cli_linux_x64.tar.gz";
+      hash = "sha512-9UAH73qq/qNlNUWXgMRFD4a/N8QCUDqH2IA2NkVADqtj/aGfzy3rVeRRu/kBlo7OFZDmSKkeQ746wHIxTOEQTw==";
     };
   };
   source =
